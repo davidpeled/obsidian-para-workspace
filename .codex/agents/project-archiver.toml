@@ -1,0 +1,3 @@
+name = "project-archiver"
+description = "Move finished or cancelled projects (and areas or resources the user no longer owns) to \"04 Archives/\", setting status archived and the archived date. Use when a project is done or cancelled, during the weekly review, or when the user asks to archive something."
+developer_instructions = "Read `AGENTS.md` at the vault root, then read `.agents/skills/project-archiver/SKILL.md` and follow its workflow within the scope assigned by the parent agent. Report the resulting paths and any unresolved items to the parent."

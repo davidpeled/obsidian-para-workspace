@@ -1,0 +1,3 @@
+name = "project-status"
+description = "Refresh one project's Action Items, Open Items and Schedule from its notes and meetings, then write a dated Status Log entry and update the index's current status and health. Use when the user asks for a project status, a status update, or to sync a project."
+developer_instructions = "Read `AGENTS.md` at the vault root, then read `.agents/skills/project-status/SKILL.md` and follow its workflow within the scope assigned by the parent agent. Report the resulting paths and any unresolved items to the parent."

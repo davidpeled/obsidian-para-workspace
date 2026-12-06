@@ -1,0 +1,3 @@
+name = "meeting-processor"
+description = "Turn raw meeting notes into a structured summary from the right meeting-type template, extract decisions and action items, link the prep note, and file the summary under its project or under \"02 Areas/Meetings/Summaries/\". Use after a meeting, or when the inbox contains meeting notes."
+developer_instructions = "Read `AGENTS.md` at the vault root, then read `.agents/skills/meeting-processor/SKILL.md` and follow its workflow within the scope assigned by the parent agent. Report the resulting paths and any unresolved items to the parent."

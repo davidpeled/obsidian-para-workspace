@@ -1,0 +1,3 @@
+name = "meeting-prep"
+description = "Build a prep note before a meeting by gathering context from the related project, the attendees' people notes, previous meetings, open items and action items. Use when the user asks to prepare for a meeting."
+developer_instructions = "Read `AGENTS.md` at the vault root, then read `.agents/skills/meeting-prep/SKILL.md` and follow its workflow within the scope assigned by the parent agent. Report the resulting paths and any unresolved items to the parent."

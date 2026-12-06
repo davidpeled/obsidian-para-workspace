@@ -3,7 +3,7 @@
 [![CI](https://github.com/davidpeled/obsidian-para-workspace/actions/workflows/ci.yml/badge.svg)](https://github.com/davidpeled/obsidian-para-workspace/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A work-ready Obsidian vault template using the [PARA method](https://fortelabs.com/blog/para/), with AI agents that file your notes, prepare meetings and track projects. It works with **Claude Code** and **GitHub Copilot**, and the rules in `AGENTS.md` can be read by any agent (Codex, Cursor, ...).
+A work-ready Obsidian vault template using the [PARA method](https://fortelabs.com/blog/para/), with AI agents that file your notes, prepare meetings and track projects. It supports **Claude Code**, **GitHub Copilot**, and **OpenAI Codex**. The shared rules in `AGENTS.md` also work with other agents.
 
 ## Quick start
 
@@ -16,6 +16,7 @@ A work-ready Obsidian vault template using the [PARA method](https://fortelabs.c
 4. Run your AI agent from the vault root and ask it to process the inbox:
    - **Claude Code:** `/triage`
    - **GitHub Copilot (VS Code agent mode):** `/triage`, or pick the `para-router` agent
+   - **Codex:** `$para-router` or “Process the inbox using the para-router skill.”
    - **Any other agent:** "process the inbox per AGENTS.md"
 5. Delete or rename the `_Example` folders once you have real projects, areas and resources.
 
@@ -49,7 +50,7 @@ Each of these folders has its own `AGENTS.md` telling agents exactly what belong
 
 ## Agents
 
-All rules live in tool-agnostic Markdown, so Claude Code and Copilot behave the same way:
+All three integrations use the same vault rules and workflow playbooks.
 
 | File | Purpose |
 |---|---|
@@ -66,7 +67,7 @@ All rules live in tool-agnostic Markdown, so Claude Code and Copilot behave the 
 | Add frontmatter, tags and `[[links]]` | `.claude/agents/note-linker.md` | `.github/agents/note-linker.agent.md` |
 | Move finished items to Archives | `.claude/agents/project-archiver.md` | `.github/agents/project-archiver.agent.md` |
 
-Copilot agents are thin wrappers that follow the playbooks in `.claude/agents/`. Edit the playbook and both tools pick up the change.
+Copilot agents and Codex skills follow the playbooks in `.claude/agents/`. Codex custom agents use matching names and load the corresponding skill.
 
 | Command | Claude Code | Copilot prompt file |
 |---|---|---|
@@ -77,6 +78,27 @@ Copilot agents are thin wrappers that follow the playbooks in `.claude/agents/`.
 | `/status <project>`: write a status update | `.claude/commands/status.md` | `.github/prompts/status.prompt.md` |
 
 **Copilot setup:** use VS Code with GitHub Copilot Chat in **Agent** mode. Custom agents (`.github/agents/`) and prompt files (`.github/prompts/`) are picked up from the workspace. If they don't show up, check that your VS Code and Copilot extension are recent and that prompt files are enabled in settings.
+
+### OpenAI Codex
+
+Open the vault root as a Codex project in the app, IDE extension, or CLI. Trust the project when prompted so Codex can load its project configuration. Codex reads the root `AGENTS.md`, discovers Agent Skills in `.agents/skills/`, and loads optional custom agents from `.codex/agents/`.
+
+| Workflow | Codex skill |
+|---|---|
+| Triage the inbox | `$para-router` |
+| Run the weekly review | `$para-weekly-review` |
+| Scaffold a named project | `$para-new-project` |
+| Prepare an upcoming meeting | `$meeting-prep` |
+| Process raw meeting notes | `$meeting-processor` |
+| Refresh a project's status | `$project-status` |
+| Add frontmatter and links | `$note-linker` |
+| Archive inactive work | `$project-archiver` |
+
+Add the target or date in the same prompt, for example `$meeting-prep Prepare for the Pricing Revamp sync on Thursday`. To delegate explicitly, ask Codex to use a named custom agent, for example “Use the meeting-prep subagent to prepare for Thursday's sync.” Skills can also run directly in the current session.
+
+### OpenAI API
+
+For an OpenAI Agents API integration with filesystem access, make the vault checkout available as the workspace and register its `.agents/skills` directory in `environment.capability_directories`. Start requests at the vault root so the skills can read the shared playbooks, templates, and folder rules. In a Responses API shell integration, attach the skills and make the same vault files available to the shell. A skill bundle contains workflow instructions, and the integration supplies access to the actual vault. [OpenAI API skill guide](https://developers.openai.com/api/docs/guides/tools-skills)
 
 See `99 System/Conventions.md` for naming, frontmatter and tagging rules.
 

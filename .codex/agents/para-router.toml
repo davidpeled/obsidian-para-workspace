@@ -1,0 +1,3 @@
+name = "para-router"
+description = "Triage notes in \"00 Inbox/\" and file each one into Projects, Areas, Resources, Archives or the daily note, following the PARA routing rules in AGENTS.md. Use when the user asks to process, triage or clean up the inbox."
+developer_instructions = "Read `AGENTS.md` at the vault root, then read `.agents/skills/para-router/SKILL.md` and follow its workflow within the scope assigned by the parent agent. Report the resulting paths and any unresolved items to the parent."

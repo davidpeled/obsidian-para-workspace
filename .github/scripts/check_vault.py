@@ -22,7 +22,7 @@ REQUIRED_DIRS = [
 REQUIRED_FILES = ["README.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "99 System/Conventions.md"]
 # Files that are documentation, not notes, so they need no frontmatter.
 DOC_NAMES = {"README.md", "AGENTS.md", "CLAUDE.md", "CHANGELOG.md", "Conventions.md"}
-SKIP_DIRS = {".git", ".obsidian", ".github", ".claude", ".trash", "node_modules"}
+SKIP_DIRS = {".git", ".obsidian", ".github", ".claude", ".agents", ".codex", ".trash", "node_modules"}
 FORBIDDEN_TRACKED = re.compile(r"(^|/)(\.DS_Store|Thumbs\.db|desktop\.ini)$|^\.obsidian/(workspace.*\.json|cache)")
 WIKILINK = re.compile(r"\[\[([^\]|#^]+)(?:[#^][^\]|]*)?(?:\|[^\]]*)?\]\]")
 
@@ -137,6 +137,25 @@ def check_agents(readme: str) -> None:
         err(".github/copilot-instructions.md", "required file is missing")
 
 
+def check_codex(readme: str) -> None:
+    agents = {Path(p).stem for p in _md_in(".claude/agents")}
+    skills = agents | {"para-new-project", "para-weekly-review"}
+    for name in sorted(agents):
+        path = ROOT / ".codex/agents" / f"{name}.toml"
+        if not path.is_file():
+            err(path, "missing Codex agent")
+    for name in sorted(skills):
+        path = ROOT / ".agents/skills" / name / "SKILL.md"
+        if not path.is_file():
+            err(path, "missing Codex skill")
+            continue
+        metadata = frontmatter(path.read_text(encoding="utf-8"))
+        if not metadata or metadata.get("name") != name or not metadata.get("description"):
+            err(path, "needs a matching skill name and a description")
+        if f"`${name}`" not in readme:
+            err(path, "skill invocation is not listed in README.md")
+
+
 def check_tracked() -> None:
     try:
         files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
@@ -151,7 +170,9 @@ def main() -> int:
     md_files = markdown_files()
     check_structure()
     check_notes(md_files)
-    check_agents((ROOT / "README.md").read_text(encoding="utf-8"))
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    check_agents(readme)
+    check_codex(readme)
     check_tracked()
     if errors:
         print(f"✗ {len(errors)} problem(s):")

@@ -9,7 +9,7 @@ Thanks for helping improve **obsidian-para-workspace**! This repo is a vault *te
 
 ## Ground rules
 1. **Keep it a template.** Don't commit real notes, people, company names or personal data. Example content uses the `_Example` prefix.
-2. **Stay tool-agnostic.** Rules for agents go in `AGENTS.md` files, which any tool can read. Tool-specific files only point to those rules and add tool wiring. Each job's playbook lives in `.claude/agents/` or `.claude/commands/`, and must have a thin GitHub Copilot wrapper in `.github/agents/<name>.agent.md` or `.github/prompts/<name>.prompt.md` (CI enforces the pairing).
+2. **Stay tool-agnostic.** Rules for agents go in `AGENTS.md` files, which any tool can read. Tool-specific files only point to those rules and add tool wiring. Each job's playbook lives in `.claude/agents/` or `.claude/commands/`, and must have a thin GitHub Copilot wrapper in `.github/agents/<name>.agent.md` or `.github/prompts/<name>.prompt.md`. Add matching Codex agents in `.codex/agents/` and workflow skills in `.agents/skills/`. CI checks that the integrations are present.
 3. **One source of truth.** If you change a convention, update `99 System/Conventions.md`, the affected `AGENTS.md` files, templates and agents in the same PR.
 4. **Match the conventions.** Use ISO dates (`YYYY-MM-DD`), Obsidian `[[wikilinks]]`, Title Case folder names, and frontmatter keys from `99 System/Conventions.md`.
 5. **Don't commit per-device Obsidian state.** That means `.obsidian/workspace*.json`, plugin caches, and themes nobody asked for. Only shared core settings belong in `.obsidian/`.

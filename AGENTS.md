@@ -75,7 +75,7 @@ A project is archived when its `status` is `done` or `cancelled`, or when the us
 
 ## 7. Agents available
 
-Specialized agent playbooks live in `.claude/agents/` (Claude Code subagents). GitHub Copilot custom agents in `.github/agents/` and prompt files in `.github/prompts/` wrap the same playbooks; other tools can read them directly:
+Specialized agent playbooks live in `.claude/agents/` (Claude Code subagents). GitHub Copilot custom agents in `.github/agents/` and prompt files in `.github/prompts/` wrap the same playbooks. Codex uses project skills in `.agents/skills/` and optional custom agents in `.codex/agents/`. Other tools can read the playbooks directly.
 - `para-router`: triage the inbox (sections 2–4).
 - `meeting-processor`: structure meeting notes and extract action items.
 - `meeting-prep`: build a prep note before a meeting from the project/person/previous meetings.
