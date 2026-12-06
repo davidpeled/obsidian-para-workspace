@@ -1,0 +1,43 @@
+name: Bug report
+description: An agent, command or template doesn't behave as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please don't paste real work notes. Reproduce the problem with made-up sample notes."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Agent / slash command
+        - Template
+        - Folder rules (AGENTS.md)
+        - Obsidian settings
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The sample notes, the command or prompt you ran, and the resulting files or moves.
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: AI tool and model
+      placeholder: e.g. Claude Code 2.x with Opus, Cursor, Codex CLI
+  - type: input
+    id: obsidian
+    attributes:
+      label: Obsidian version and OS

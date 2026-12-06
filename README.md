@@ -1,13 +1,23 @@
 # obsidian-para-workspace
 
-A work-ready Obsidian vault template using the PARA method, with AI agents that file your notes, prepare meetings and track projects.
+[![CI](https://github.com/davidpeled/obsidian-para-workspace/actions/workflows/ci.yml/badge.svg)](https://github.com/davidpeled/obsidian-para-workspace/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+A work-ready Obsidian vault template using the [PARA method](https://fortelabs.com/blog/para/), with AI agents that file your notes, prepare meetings and track projects. It works with **Claude Code** and **GitHub Copilot**, and the rules in `AGENTS.md` can be read by any agent (Codex, Cursor, ...).
 
 ## Quick start
 
-1. Clone this repo and open the folder in Obsidian (**Open folder as vault**).
-2. In Obsidian, enable the core plugins **Templates** and **Daily notes** (settings are pre-configured in `.obsidian/`).
+1. Click **Use this template** on GitHub (keep your copy **private**, since it will hold work notes), or clone it:
+   ```bash
+   git clone https://github.com/davidpeled/obsidian-para-workspace.git my-vault
+   ```
+2. Open the folder in Obsidian (**Open folder as vault**). The core plugins **Templates** and **Daily notes** are pre-configured in `.obsidian/`.
 3. Drop anything new into `00 Inbox/`. Don't organize while capturing.
-4. Run your agent (Claude Code, Codex, Cursor, etc.) from the vault root and ask it to process the inbox, e.g. `/triage` in Claude Code, or "process the inbox per AGENTS.md".
+4. Run your AI agent from the vault root and ask it to process the inbox:
+   - **Claude Code:** `/triage`
+   - **GitHub Copilot (VS Code agent mode):** `/triage`, or pick the `para-router` agent
+   - **Any other agent:** "process the inbox per AGENTS.md"
+5. Delete or rename the `_Example` folders once you have real projects, areas and resources.
 
 ## Structure
 
@@ -24,6 +34,7 @@ A work-ready Obsidian vault template using the PARA method, with AI agents that 
 Each project, area and resource gets **its own folder** with an index note of the same name (e.g. `01 Projects/Q1 Pricing Revamp/Q1 Pricing Revamp.md`).
 
 ### Work folders
+### Work folders
 
 | Folder | PARA bucket | Purpose |
 |---|---|---|
@@ -38,29 +49,50 @@ Each of these folders has its own `AGENTS.md` telling agents exactly what belong
 
 ## Agents
 
+All rules live in tool-agnostic Markdown, so Claude Code and Copilot behave the same way:
+
 | File | Purpose |
 |---|---|
-| `AGENTS.md` | Canonical rules for any AI agent (tool-agnostic). Folder-level `AGENTS.md` files add local rules. |
+| `AGENTS.md` | Canonical rules for any AI agent. Folder-level `AGENTS.md` files add local rules. |
 | `CLAUDE.md` | Claude Code entry point; imports `AGENTS.md`. |
-| `.claude/agents/para-router.md` | Classifies and files inbox notes. |
-| `.claude/agents/project-archiver.md` | Moves finished projects/areas to Archives. |
-| `.claude/agents/note-linker.md` | Adds frontmatter, tags and `[[links]]` to filed notes. |
-| `.claude/agents/meeting-processor.md` | Turns meeting notes into tasks and files them under their project/area. |
-| `.claude/agents/meeting-prep.md` | Builds a prep note before a meeting from project, people and past meetings. |
-| `.claude/agents/project-status.md` | Syncs a project's action items, open items and schedule; writes status updates. |
-| `.claude/commands/new-project.md` | `/new-project <name>`: scaffold a project folder. |
-| `.claude/commands/prep.md` | `/prep <meeting>`: prepare for a meeting. |
-| `.claude/commands/status.md` | `/status <project>`: refresh a project and write a status update. |
-| `.claude/commands/triage.md` | `/triage` — process the whole inbox. |
-| `.claude/commands/weekly-review.md` | `/weekly-review` — PARA weekly review. |
+| `.github/copilot-instructions.md` | GitHub Copilot entry point; points to `AGENTS.md`. |
 
-See [[99 System/Conventions]] for naming, frontmatter and tagging rules.
+| Job | Claude Code subagent (the playbook) | Copilot custom agent |
+|---|---|---|
+| Classify and file inbox notes | `.claude/agents/para-router.md` | `.github/agents/para-router.agent.md` |
+| Structure meeting notes, extract tasks | `.claude/agents/meeting-processor.md` | `.github/agents/meeting-processor.agent.md` |
+| Build a prep note before a meeting | `.claude/agents/meeting-prep.md` | `.github/agents/meeting-prep.agent.md` |
+| Sync a project and write a status update | `.claude/agents/project-status.md` | `.github/agents/project-status.agent.md` |
+| Add frontmatter, tags and `[[links]]` | `.claude/agents/note-linker.md` | `.github/agents/note-linker.agent.md` |
+| Move finished items to Archives | `.claude/agents/project-archiver.md` | `.github/agents/project-archiver.agent.md` |
 
-## Getting it from git
+Copilot agents are thin wrappers that follow the playbooks in `.claude/agents/`. Edit the playbook and both tools pick up the change.
+
+| Command | Claude Code | Copilot prompt file |
+|---|---|---|
+| `/triage`: process the whole inbox | `.claude/commands/triage.md` | `.github/prompts/triage.prompt.md` |
+| `/weekly-review`: PARA weekly review | `.claude/commands/weekly-review.md` | `.github/prompts/weekly-review.prompt.md` |
+| `/new-project <name>`: scaffold a project | `.claude/commands/new-project.md` | `.github/prompts/new-project.prompt.md` |
+| `/prep <meeting>`: prepare for a meeting | `.claude/commands/prep.md` | `.github/prompts/prep.prompt.md` |
+| `/status <project>`: write a status update | `.claude/commands/status.md` | `.github/prompts/status.prompt.md` |
+
+**Copilot setup:** use VS Code with GitHub Copilot Chat in **Agent** mode. Custom agents (`.github/agents/`) and prompt files (`.github/prompts/`) are picked up from the workspace. If they don't show up, check that your VS Code and Copilot extension are recent and that prompt files are enabled in settings.
+
+See `99 System/Conventions.md` for naming, frontmatter and tagging rules.
+
+## Customizing
+- Add templates in `99 System/Templates/` and list them in its `AGENTS.md`.
+- Extend the tags or frontmatter values in `99 System/Conventions.md`. CI checks note `type`s against it.
+- `.gitignore` already excludes Obsidian's per-device workspace files and OS junk.
+
+## Contributing
+Contributions are welcome! Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) and the [Code of Conduct](.github/CODE_OF_CONDUCT.md). To check your changes locally:
 
 ```bash
-git clone <your-fork-url> obsidian-para-workspace
-cd obsidian-para-workspace
+python3 .github/scripts/check_vault.py
 ```
 
-`.gitignore` already excludes Obsidian's per-device workspace files and OS junk.
+Report security issues privately; see [SECURITY.md](.github/SECURITY.md).
+
+## License
+[MIT](LICENSE)
